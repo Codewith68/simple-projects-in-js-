@@ -1,0 +1,103 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: black;
+    color: white;
+    /* This section centers everything */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 80px;
+}
+
+h1 {
+    font-size: 3rem;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #007bff; /* Neon glow effect */
+}
+
+/* Input area styling */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+input#task {
+    border: 2px solid #333;
+    background: #111;
+    color: white;
+    border-radius: 8px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input#task:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.95);
+}
+
+/* Task List Container */
+#alltask {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* TASK ANIMATION: Slide in and Fade in */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item {
+    background-color: #1a1a1a;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #007bff;
+    
+    /* Apply the animation here */
+    animation: slideIn 0.4s ease forwards;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+    border-left-color: #28a745;
+}
+
+.done-btn, .delete-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.done-btn { background-color: #28a745; color: white; margin-right: 5px; }
+.delete-btn { background-color: #ff4d4d; color: white; }
